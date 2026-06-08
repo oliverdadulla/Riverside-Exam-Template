@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I ❤️ TFI | techFactorsInc</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>I <span style="display:inline-block; animation:heartbeat 1.4s ease-in-out infinite; -webkit-text-fill-color:#e11d48; filter:drop-shadow(0 0 8px rgba(225,29,72,.7));">❤️</span> <span style="font-family:'Arial Black','Impact',sans-serif; font-weight:900; font-style:italic; -webkit-text-fill-color:transparent; background:none; filter:none; animation:none; letter-spacing:-.01em;"><span style="-webkit-text-fill-color:#9b9b9b;">T</span><span style="-webkit-text-fill-color:#e8943a;">F</span><span style="-webkit-text-fill-color:#9b9b9b;">I</span></span></h1>
+  </div>
+</header>
+
+<main>
+
+  <!-- Step 1: Upload -->
+  <div class="section-label">① Upload Files</div>
+
+  <!-- Individual upload cards -->
+  <div class="upload-grid">
+
+    <!-- Exam Template -->
+    <div class="card exam">
+      <div class="card-head">
+        <div class="card-title">
+          <div class="card-icon">📋</div> Exam Template
+        </div>
+      </div>
+      <div class="drop-zone" id="dz-exam" onclick="document.getElementById('inp-exam').click()">
+        <span class="dz-icon">📂</span>
+        <p>Drag &amp; drop .xlsx files here</p>
+        <span class="browse-btn">Browse files</span>
+      </div>
+      <input type="file" id="inp-exam" multiple accept=".xlsx" style="display:none"
+             onchange="handleFiles('exam', this.files); this.value=''">
+      <div class="file-list" id="fl-exam"><div class="empty-note">No files uploaded</div></div>
+    </div>
+
+    <!-- Tags -->
+    <div class="card tags">
+      <div class="card-head">
+        <div class="card-title">
+          <div class="card-icon">🏷️</div> Tags
+        </div>
+      </div>
+      <div class="drop-zone" id="dz-tags" onclick="document.getElementById('inp-tags').click()">
+        <span class="dz-icon">📂</span>
+        <p>Drag &amp; drop .xlsx files here</p>
+        <span class="browse-btn">Browse files</span>
+      </div>
+      <input type="file" id="inp-tags" multiple accept=".xlsx" style="display:none"
+             onchange="handleFiles('tags', this.files); this.value=''">
+      <div class="file-list" id="fl-tags"><div class="empty-note">No files uploaded</div></div>
+    </div>
+
+    <!-- Correct Answer -->
+    <div class="card answer">
+      <div class="card-head">
+        <div class="card-title">
+          <div class="card-icon">✅</div> Co-Analysis
+        </div>
+      </div>
+      <div class="drop-zone" id="dz-answer" onclick="document.getElementById('inp-answer').click()">
+        <span class="dz-icon">📂</span>
+        <p>Drag &amp; drop .xlsx files here</p>
+        <span class="browse-btn">Browse files</span>
+      </div>
+      <input type="file" id="inp-answer" multiple accept=".xlsx" style="display:none"
+             onchange="handleFiles('answer', this.files); this.value=''">
+      <div class="file-list" id="fl-answer"><div class="empty-note">No files uploaded</div></div>
+    </div>
+
+  </div>
+
+  <!-- Process -->
+  <div class="process-wrap">
+    <button class="process-btn" id="process-btn" onclick="processFiles()" disabled>
+      <div class="spinner"></div>
+      <span id="btn-label">⚡ Process Files</span>
+    </button>
+  </div>
+
+  <!-- Step 2: Results -->
+  <div class="results-section" id="results-section">
+    <div class="results-head">
+      <div class="section-label" style="margin:0">② Download Results</div>
+      <a class="dl-all-btn" href="/download-all">⬇ Download All (.zip)</a>
+    </div>
+    <div class="results-grid" id="results-grid"></div>
+  </div>
+
+  <!-- Reset -->
+  <div class="reset-wrap">
+    <button class="reset-btn" onclick="resetAll()">🗑 Clear everything and start over</button>
+  </div>
+
+</main>
+
+<!-- JS modules loaded in dependency order -->
+<script src="{{ url_for('static', filename='js/state.js') }}"></script>
+<script src="{{ url_for('static', filename='js/upload.js') }}"></script>
+<script src="{{ url_for('static', filename='js/process.js') }}"></script>
+<script src="{{ url_for('static', filename='js/results.js') }}"></script>
+
+</body>
+</html>
